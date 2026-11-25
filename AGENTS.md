@@ -5,6 +5,7 @@ Tesela: app de macOS en Rust (eframe/egui 0.33) que dibuja el espacio en disco c
 ## Comandos
 
 - Compilar: `cargo build --release`
+- App y DMG: `scripts/empaquetar.sh` (→ `dist/`); `UNIVERSAL=1` para Apple Silicon + Intel. Una etiqueta `vX.Y.Z` igual a `version` de `Cargo.toml` publica la release (`.github/workflows/release.yml`).
 - Antes de terminar: `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test`
 - Ver la interfaz sin abrir ventana: `./target/release/tesela --screenshot salida.png --panel <grandes|olvidados|limpieza|duplicados|cambios|carrito|comparar>`; `MAPA_BUSCAR="…"` abre el buscador con ese texto. Sin ruta usa la carpeta de ejemplo (`Tree::demo()`); con una ruta al final escanea esa carpeta real.
 

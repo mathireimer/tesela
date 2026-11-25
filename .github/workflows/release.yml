@@ -1,0 +1,60 @@
+name: Publicar
+
+# Pushing a tag like v0.1.0 builds Tesela for Apple Silicon and Intel,
+# packs it in a DMG and attaches it to a GitHub release of that name.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Etiqueta a publicar (p. ej. v0.1.0); debe existir"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  dmg:
+    name: DMG universal
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Pruebas
+        run: cargo test --release
+      - name: Comprobar que la etiqueta coincide con Cargo.toml
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          if [[ "$TAG" != "v$VERSION" ]]; then
+            echo "::error::La etiqueta $TAG no coincide con la versión $VERSION de Cargo.toml"
+            exit 1
+          fi
+      - name: Empaquetar
+        run: UNIVERSAL=1 scripts/empaquetar.sh
+      - name: Suma de comprobación
+        run: cd dist && shasum -a 256 Tesela-*.dmg > SHA256SUMS.txt
+      - name: Publicar en GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          cat > notas.md <<'NOTAS'
+          ## Instalar
+
+          1. Descarga **Tesela-*.dmg**, ábrelo y arrastra Tesela a **Aplicaciones**.
+          2. La primera vez macOS la bloquea, porque aún no está firmada por Apple. Ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente** (en macOS 14 o anterior basta con clic derecho → Abrir).
+
+          Funciona en Macs con Apple Silicon e Intel, macOS 11 o posterior.
+          NOTAS
+          gh release create "$TAG" dist/Tesela-*.dmg dist/SHA256SUMS.txt \
+            --title "Tesela ${TAG#v}" --notes-file notas.md --generate-notes

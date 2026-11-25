@@ -23,6 +23,7 @@
   <a href="#qué-hace">Qué hace</a> ·
   <a href="#buscar">Buscar</a> ·
   <a href="#atajos">Atajos</a> ·
+  <a href="#descargar">Descargar</a> ·
   <a href="#compilar">Compilar</a> ·
   <a href="#cómo-está-hecha">Cómo está hecha</a> ·
   <a href="ROADMAP.md">Hoja de ruta</a> ·
@@ -114,6 +115,14 @@
 | <kbd>⌘</kbd> + clic | añadir o quitar del carrito |
 | <kbd>⌘Z</kbd> | devolver lo último que fue a la Papelera |
 
+## Descargar
+
+1. Descarga el último **`Tesela-x.y.z.dmg`** de [Releases](https://github.com/mathireimer/tesela/releases/latest).
+2. Ábrelo y arrastra **Tesela** a **Aplicaciones**.
+3. La primera vez macOS la bloquea, porque aún no está firmada por Apple. Ve a **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**. En macOS 14 o anterior basta con clic derecho → **Abrir**.
+
+Funciona en Macs con Apple Silicon e Intel, con macOS 11 o posterior.
+
 ## Compilar
 
 Necesitas [Rust](https://rustup.rs) 1.88 o posterior.
@@ -124,7 +133,10 @@ cd tesela
 cargo run --release                   # abre la ventana de bienvenida
 cargo run --release -- ~/Downloads    # escanea una carpeta al abrir
 cargo test                            # pruebas
+scripts/empaquetar.sh                 # crea dist/Tesela.app y el .dmg
 ```
+
+Para publicar una versión: sube `version` en `Cargo.toml`, crea la etiqueta (`git tag v0.2.0 && git push --tags`) y GitHub Actions adjunta el DMG universal a la release.
 
 Por ahora solo funciona en macOS: la vigilancia del disco usa FSEvents, y la Papelera, Quick Look y las miniaturas usan herramientas del sistema.
 

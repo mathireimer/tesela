@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Tesela</string>
+    <key>CFBundleDisplayName</key>
+    <string>Tesela</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.mathireimer.tesela</string>
+    <key>CFBundleExecutable</key>
+    <string>tesela</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>__VERSION__</string>
+    <key>CFBundleVersion</key>
+    <string>__VERSION__</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>es</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>11.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>© mathireimer · GPL-2.0-or-later</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Tesela le pide al Finder que mueva a la Papelera lo que tú elijas, para que puedas devolverlo con «Volver a dejar».</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Tesela mide cuánto ocupa lo que hay en el Escritorio. No sube nada a ningún sitio.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Tesela mide cuánto ocupa lo que hay en Documentos. No sube nada a ningún sitio.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Tesela mide cuánto ocupa lo que hay en Descargas. No sube nada a ningún sitio.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>Tesela mide cuánto ocupan los discos externos que elijas.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Tesela mide cuánto ocupan las unidades de red que elijas.</string>
+</dict>
+</plist>

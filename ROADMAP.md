@@ -17,7 +17,8 @@
 
 ## Siguiente
 
-- [ ] App firmada y notarizada (`.app` y `.dmg`) con publicación automática
+- [x] `.app` y `.dmg` universales, publicados solos al crear una etiqueta
+- [ ] Firma con Developer ID y notarización de Apple (quita el aviso al abrirla)
 - [ ] Probar a fondo con discos muy grandes (millones de archivos)
 - [ ] Interfaz en inglés además de en español
 
