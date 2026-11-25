@@ -32,7 +32,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/images/mapa.jpg" width="100%" alt="El mapa de bloques de una carpeta, con la lista de los archivos más grandes en el panel lateral">
+  <img src="docs/images/mapa.webp" width="100%" alt="El mapa de bloques de una carpeta, con la lista de los archivos más grandes en el panel lateral">
   <br>
   <sub>La carpeta de ejemplo: cada color es un tipo de archivo y el panel lista los 50 más grandes.</sub>
 </p>
@@ -79,8 +79,8 @@
 </table>
 
 <p align="center">
-  <img src="docs/images/liberar.jpg" width="49%" alt="La sección Liberar espacio con la limpieza de cachés y compilaciones">
-  <img src="docs/images/cambios.jpg" width="49%" alt="La sección Historial con lo que creció desde el escaneo anterior">
+  <img src="docs/images/liberar.webp" width="49%" alt="La sección Liberar espacio con la limpieza de cachés y compilaciones">
+  <img src="docs/images/cambios.webp" width="49%" alt="La sección Historial con lo que creció desde el escaneo anterior">
 </p>
 
 ## Buscar
@@ -88,7 +88,7 @@
 <kbd>⌘F</kbd> abre el buscador. Escribe parte del nombre y añade filtros: los resultados brillan en el mapa y los 8 más grandes aparecen en la lista.
 
 <p align="center">
-  <img src="docs/images/buscar.jpg" width="80%" alt="El buscador con la consulta ext:mov tam:>100M y la lista de vídeos encontrados">
+  <img src="docs/images/buscar.webp" width="80%" alt="El buscador con la consulta ext:mov tam:>100M y la lista de vídeos encontrados">
 </p>
 
 | Filtro | Ejemplo | Significa |
