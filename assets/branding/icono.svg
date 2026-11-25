@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="53" y="53" width="918" height="918" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="11"/><feOffset dx="0" dy="12" result="shadow"/><feFlood flood-color="#000000" flood-opacity="0.4"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <title>icono</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g filter="url(#filter-1)">
+      <path d="M286 100 L738 100 C840.725 100 924 183.275 924 286 L924 738 C924 840.725 840.725 924 738 924 L286 924 C183.275 924 100 840.725 100 738 L100 286 C100 183.275 183.275 100 286 100 Z" fill="#262523"/>
+    </g>
+    <path d="M307 262 L486.7 262 C511.553 262 531.7 282.147 531.7 307 L531.7 717 C531.7 741.853 511.553 762 486.7 762 L307 762 C282.147 762 262 741.853 262 717 L262 307 C262 282.147 282.147 262 307 262 Z" fill="#e8a83e"/>
+    <path d="M611.7 262 L717 262 C741.853 262 762 282.147 762 307 L762 496 C762 520.853 741.853 541 717 541 L611.7 541 C586.847 541 566.7 520.853 566.7 496 L566.7 307 C566.7 282.147 586.847 262 611.7 262 Z" fill="#ece6da"/>
+    <path d="M611.7 576 L717 576 C741.853 576 762 596.147 762 621 L762 717 C762 741.853 741.853 762 717 762 L611.7 762 C586.847 762 566.7 741.853 566.7 717 L566.7 621 C566.7 596.147 586.847 576 611.7 576 Z" fill="#ece6da" opacity="0.45"/>
+  </g>
+</svg>
