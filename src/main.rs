@@ -40,6 +40,10 @@ fn main() -> eframe::Result<()> {
     // Original's default view window size: 1168 x 688.
     let mut viewport =
         egui::ViewportBuilder::default().with_inner_size([1168.0, 760.0]).with_min_inner_size([560.0, 400.0]).with_title("Tesela");
+    // Without this, eframe puts its own "e" icon in the Dock over the app's.
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/branding/icono-1024.png")) {
+        viewport = viewport.with_icon(std::sync::Arc::new(icon));
+    }
     if screenshot.is_some() {
         viewport = viewport.with_active(false);
         #[cfg(target_os = "windows")]
