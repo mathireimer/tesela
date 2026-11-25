@@ -78,15 +78,16 @@ def mark():
     d.run("marca", [os.path.join(OUT, "marca.svg"), os.path.join(OUT, "marca-512.png")])
 
 
+LOCKUP_W, LOCKUP_H, LOCKUP_BASE = 672, 200, 153
+
+
 def lockup(dark):
-    w, h = 1400, 400
-    d = Doc(w, h)
-    d.rect(0, 0, w, h, 0, GRAPHITE if dark else "#F6F3EE")
-    tiles(d, 110, 110, 180, BONE if dark else GRAPHITE)
+    """Mark and name on a transparent background, for light or dark pages
+    (the README picks one with prefers-color-scheme)."""
+    d = Doc(LOCKUP_W, LOCKUP_H)
+    tiles(d, 8, 8, 184, BONE if dark else GRAPHITE)
     ink = "#ECE9E3" if dark else GRAPHITE
-    dim = "#A8A398" if dark else "#6B665E"
-    d.add("text.create", x=360, y=222, text="Tesela", size=128, font="Avenir Next", style="Demi Bold", color=ink)
-    d.add("text.create", x=366, y=290, text="Qué ocupa tu disco, de un vistazo", size=40, font="Avenir Next", style="Regular", color=dim)
+    d.add("text.create", x=236, y=LOCKUP_BASE, text="Tesela", size=150, font="Avenir Next", style="Demi Bold", color=ink)
     name = "logotipo-oscuro" if dark else "logotipo-claro"
     d.add("document.save", path=os.path.join(OUT, name + ".vectorcraft"))
     d.run(name, [os.path.join(OUT, name + ".png")])
