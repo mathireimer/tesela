@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "file size measure",
+      "group": "scan",
+      "value": "physical",
+      "source": "Info.plist GPApplicationDefaults fileSizeMeasure"
+    },
+    {
+      "name": "unit system",
+      "group": "scan",
+      "value": "base-2",
+      "source": "Info.plist GPApplicationDefaults fileSizeUnitSystem"
+    },
+    {
+      "name": "balancing",
+      "group": "layout",
+      "value": "combine two smallest repeatedly",
+      "source": "function 0x100005808 (TreeBalancer convertLinkedListToTree:)"
+    },
+    {
+      "name": "folder contents",
+      "group": "layout",
+      "value": "pair(files, subfolders)",
+      "source": "function 0x100013d20 (DirectoryItem childItems)"
+    },
+    {
+      "name": "split edge when wider",
+      "group": "layout",
+      "value": "first item at right (NSMaxXEdge)",
+      "source": "function 0x100005b10"
+    },
+    {
+      "name": "split edge when taller",
+      "group": "layout",
+      "value": "first item at bottom (NSMinYEdge)",
+      "source": "function 0x100005b10"
+    },
+    {
+      "name": "ratio of empty pair",
+      "group": "layout",
+      "value": 0.5,
+      "source": "function 0x100005b10"
+    },
+    {
+      "name": "which half is first",
+      "group": "layout",
+      "value": "smaller (first pick)",
+      "source": "function 0x100005808, assembly 0x10000590c-0x1000059dc"
+    },
+    {
+      "name": "default color gradient",
+      "group": "shading",
+      "value": 0.5,
+      "source": "Info.plist defaultColorGradient; range check function 0x100016f78"
+    },
+    {
+      "name": "shades per color",
+      "group": "shading",
+      "value": 256,
+      "source": "function 0x10001751c (malloc n*1024 bytes)"
+    },
+    {
+      "name": "darkening step",
+      "group": "shading",
+      "value": 0.0078125,
+      "unit": "1/128 per step",
+      "source": "function 0x10001751c (0xbc000000)"
+    },
+    {
+      "name": "shading pattern",
+      "group": "shading",
+      "value": "lower-left by row, upper-right by column",
+      "source": "function 0x1000172f0"
+    },
+    {
+      "name": "default color mapping",
+      "group": "colors",
+      "value": "folder",
+      "source": "Info.plist defaultColorMapping"
+    },
+    {
+      "name": "default palette",
+      "group": "colors",
+      "value": "CoffeeBeans",
+      "source": "Info.plist defaultColorPalette"
+    },
+    {
+      "name": "palette count",
+      "group": "colors",
+      "value": 15,
+      "source": "Resources/Palettes/*.clr"
+    },
+    {
+      "name": "color index",
+      "group": "colors",
+      "value": "hash mod n",
+      "source": "function 0x10001e654"
+    },
+    {
+      "name": "level index",
+      "group": "colors",
+      "value": "min(level, n-1)",
+      "source": "function 0x100017f58"
+    },
+    {
+      "name": "size index",
+      "group": "colors",
+      "value": "max(n-1-halvings, 0)",
+      "source": "function 0x10002dda8"
+    },
+    {
+      "name": "size halving floor",
+      "group": "colors",
+      "value": 2050,
+      "unit": "bytes",
+      "source": "function 0x10002dd4c (0x802)"
+    },
+    {
+      "name": "time halving floor",
+      "group": "colors",
+      "value": 60,
+      "unit": "s",
+      "source": "function 0x100034c8c (0x404e000000000000)"
+    },
+    {
+      "name": "earliest time for color mapping",
+      "group": "colors",
+      "value": "01/01/2001 00:00",
+      "source": "Info.plist minimumTimeBoundForColorMapping"
+    },
+    {
+      "name": "string hash",
+      "group": "colors",
+      "value": "FNV-1a",
+      "estimated": true
+    },
+    {
+      "name": "scroll step",
+      "group": "controls",
+      "value": 6.5,
+      "unit": "wheel units",
+      "source": "function 0x10000395c"
+    },
+    {
+      "name": "scroll unit to points",
+      "group": "controls",
+      "value": 10,
+      "estimated": true
+    },
+    {
+      "name": "keyboard navigation delta",
+      "group": "controls",
+      "value": 5,
+      "unit": "px",
+      "source": "Info.plist keyboardNavigationDelta"
+    },
+    {
+      "name": "path line width",
+      "group": "selection",
+      "value": 2,
+      "unit": "px",
+      "source": "function 0x100005060"
+    },
+    {
+      "name": "selected line width",
+      "group": "selection",
+      "value": 3,
+      "unit": "px",
+      "source": "function 0x100005060"
+    },
+    {
+      "name": "path pulse",
+      "group": "selection",
+      "value": "0.8 + 0.2*sin(t*pi)",
+      "source": "function 0x100005060; constants 0x10005a9e8, 0x10005aa28, 0x10005aa30"
+    },
+    {
+      "name": "path color",
+      "group": "selection",
+      "value": "selectedControlColor highlighted toward white by the pulse level",
+      "source": "function 0x100005060 (selrefs 0x100075228 selectedControlColor, 0x100073fd8 highlightWithLevel:)"
+    },
+    {
+      "name": "default display focus",
+      "group": "view",
+      "value": "unlimited",
+      "source": "Info.plist defaultDisplayFocus"
+    },
+    {
+      "name": "default draw items",
+      "group": "view",
+      "value": "packages and files",
+      "source": "Info.plist defaultDrawItems"
+    },
+    {
+      "name": "deletion allowed by default",
+      "group": "view",
+      "value": false,
+      "source": "Info.plist fileDeletionTargets = delete nothing"
+    },
+    {
+      "name": "confirm deletion",
+      "group": "view",
+      "value": true,
+      "source": "Info.plist confirmFileDeletion / confirmFolderDeletion"
+    },
+    {
+      "name": "window width",
+      "group": "view",
+      "value": 1168,
+      "unit": "pt",
+      "source": "Info.plist defaultViewWindowWidth"
+    },
+    {
+      "name": "window height",
+      "group": "view",
+      "value": 688,
+      "unit": "pt",
+      "source": "Info.plist defaultViewWindowHeight"
+    },
+    {
+      "name": "free space color",
+      "group": "view",
+      "value": "#000000",
+      "source": "function 0x1000220c8 (blackColor), drawn flat by 0x100022404"
+    },
+    {
+      "name": "misc used space color",
+      "group": "view",
+      "value": "#555555",
+      "source": "function 0x1000220c8 (darkGrayColor), drawn flat by 0x1000223e0"
+    },
+    {
+      "name": "freed space color",
+      "group": "view",
+      "value": "#7F7F7F",
+      "source": "function 0x1000220c8 (grayColor)"
+    },
+    {
+      "name": "volume blocks shaded",
+      "group": "view",
+      "value": false,
+      "source": "drawBasicFilledRect:intColor: via 0x100022404 / 0x1000223e0"
+    },
+    {
+      "name": "balance tie rule",
+      "group": "layout",
+      "value": "loose item taken when pair size >= item size",
+      "source": "function 0x100005808 (b.hs at 0x100005950)"
+    },
+    {
+      "name": "scroll down moves selection focus",
+      "group": "controls",
+      "value": "up",
+      "source": "function 0x10000395c (moveSelectionFocusUp: selref 0x100074938)"
+    },
+    {
+      "name": "min display depth",
+      "group": "view",
+      "value": 1,
+      "source": "constant 0x10005aab0; function 0x10000339c"
+    },
+    {
+      "name": "max display depth",
+      "group": "view",
+      "value": 8,
+      "source": "constant 0x10005aab4; functions 0x100003480, 0x100004fec"
+    },
+    {
+      "name": "unlimited display depth",
+      "group": "view",
+      "value": 65535,
+      "source": "constant 0x10005aab8"
+    },
+    {
+      "name": "display focus up",
+      "group": "view",
+      "value": "min(maxDrawDepth, depth) - 1",
+      "source": "function 0x100003420"
+    },
+    {
+      "name": "volume block order",
+      "group": "view",
+      "value": "free | (misc, freed) | scanned",
+      "estimated": true
+    },
+    {
+      "name": "system selection color (light mode)",
+      "group": "selection",
+      "value": "#B3D7FF",
+      "estimated": true
+    }
+  ]
+}

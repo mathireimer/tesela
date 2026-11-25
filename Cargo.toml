@@ -1,0 +1,36 @@
+[package]
+name = "tesela"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "Mapa de bloques del espacio en disco: qué ocupa tu disco, de un vistazo"
+repository = "https://github.com/mathireimer/tesela"
+readme = "README.md"
+keywords = ["disk-usage", "treemap", "macos", "egui"]
+categories = ["filesystem", "visualization"]
+publish = false
+rust-version = "1.88"
+
+[[bin]]
+name = "tesela"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui = "0.33"
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png"] }
+libc = "0.2"
+winit = "0.30"
+
+[profile.release]
+opt-level = 3
+
+[profile.dev]
+opt-level = 2
+
+# Kept off on purpose: the app state and the map functions carry many parts.
+[lints.clippy]
+type_complexity = "allow"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
