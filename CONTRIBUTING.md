@@ -28,6 +28,12 @@ MAPA_BUSCAR="ext:mov tam:>100M" ./target/release/tesela --screenshot buscar.png
 
 Paneles: `grandes`, `olvidados`, `limpieza`, `duplicados`, `cambios`, `carrito`, `comparar`.
 
+Con una ruta al final, escanea esa carpeta real en vez de la de ejemplo (sin guardar el escaneo en el historial). Así se hicieron las capturas del README:
+
+```sh
+./target/release/tesela --screenshot mapa.png --panel grandes /Applications
+```
+
 ## Normas de la casa
 
 - **Nada se borra para siempre.** Todo lo que quita la app va a la Papelera y se puede devolver.

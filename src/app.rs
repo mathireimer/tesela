@@ -378,6 +378,26 @@ impl App {
             };
         }
         if app.screenshot.is_some() {
+            app.settings = Settings {
+                mapping: Mapping::Folder,
+                palette: 0,
+                gradient: 0.5,
+                draw_items: DrawItems::PackagesAndFiles,
+                display_depth: None,
+                show_entire_volume: false,
+            };
+        }
+        if let (Some(_), Some(p)) = (&app.screenshot, &open) {
+            // A real folder, asked for by name: scanned, then pictured
+            // once the map is up (see `screenshot_step`). Inside apps
+            // too, so each one shows its own parts.
+            app.settings.draw_items = DrawItems::Files;
+            app.start_scan(p.clone());
+            if let Ok(q) = std::env::var("MAPA_BUSCAR") {
+                app.search = q;
+                app.search_open = true;
+            }
+        } else if app.screenshot.is_some() {
             // A made-up folder, so the check never shows personal files.
             app.settings = Settings {
                 mapping: Mapping::Folder,
@@ -606,9 +626,11 @@ impl App {
         let p2 = progress.clone();
         let path2 = path.clone();
         let physical = self.prefs.physical;
+        // A screenshot check leaves no trace in the person's history.
+        let keep = self.screenshot.is_none();
         let handle = std::thread::spawn(move || {
             let t = tree::scan(&path2, physical, &p2);
-            if let Some(t) = &t {
+            if let Some(t) = t.as_ref().filter(|_| keep) {
                 // Kept for the "Cambios" tab of a later scan.
                 let _ = snapshot::save(t);
             }
@@ -3018,6 +3040,8 @@ impl App {
                 }
             }
         }
+        // The screenshot check of a real folder runs the search by itself.
+        let start = start || (self.screenshot.is_some() && self.dups.is_none() && self.dup_job.is_none());
         if start {
             let job = dupes::start(t, self.visible, DUP_SIZES[self.dup_min].0);
             self.dup_job = Some(job);
@@ -3876,6 +3900,11 @@ impl App {
     fn screenshot_step(&mut self, ctx: &egui::Context) {
         let Some(path) = self.screenshot.clone() else { return };
         ctx.request_repaint();
+        // A real scan: wait for the map (and the panel's own searches).
+        let busy = self.dup_job.is_some() || self.compare_job.is_some();
+        if !matches!(self.screen, Screen::View) || busy {
+            return;
+        }
         self.frames += 1;
         // Lock a selection deep in the map so the path outline shows.
         if self.frames == 5 && self.block.is_none() {

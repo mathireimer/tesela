@@ -32,9 +32,9 @@
 <br>
 
 <p align="center">
-  <img src="docs/images/mapa.webp" width="100%" alt="El mapa de bloques de una carpeta, con la lista de los archivos más grandes en el panel lateral">
+  <img src="docs/images/mapa.webp" width="100%" alt="El mapa de bloques de la carpeta Aplicaciones de un Mac, con la lista de sus 50 archivos más grandes">
   <br>
-  <sub>La carpeta de ejemplo: cada color es un tipo de archivo y el panel lista los 50 más grandes.</sub>
+  <sub>Un escaneo real de <code>/Applications</code> (68,5 GB): los 50 archivos más grandes ocupan 16,9 GB.</sub>
 </p>
 
 ## Qué hace
@@ -79,8 +79,10 @@
 </table>
 
 <p align="center">
-  <img src="docs/images/liberar.webp" width="49%" alt="La sección Liberar espacio con la limpieza de cachés y compilaciones">
-  <img src="docs/images/cambios.webp" width="49%" alt="La sección Historial con lo que creció desde el escaneo anterior">
+  <img src="docs/images/duplicados.webp" width="49%" alt="Duplicados en Aplicaciones: 9,31 GB repetidos en 434 grupos">
+  <img src="docs/images/olvidados.webp" width="49%" alt="Olvidados en Aplicaciones: 5,80 GB en 19 archivos sin usar desde hace más de un año">
+  <br>
+  <sub>En las mismas apps: 9,31 GB de archivos repetidos entre apps y 5,80 GB que nadie usa desde hace más de un año.</sub>
 </p>
 
 ## Buscar
@@ -88,7 +90,7 @@
 <kbd>⌘F</kbd> abre el buscador. Escribe parte del nombre y añade filtros: los resultados brillan en el mapa y los 8 más grandes aparecen en la lista.
 
 <p align="center">
-  <img src="docs/images/buscar.webp" width="80%" alt="El buscador con la consulta ext:mov tam:>100M y la lista de vídeos encontrados">
+  <img src="docs/images/buscar.webp" width="80%" alt="El buscador con la consulta ext:dylib tam:>100M y las 6 bibliotecas encontradas">
 </p>
 
 | Filtro | Ejemplo | Significa |
